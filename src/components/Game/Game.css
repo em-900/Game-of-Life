@@ -1,0 +1,133 @@
+:root {
+    --bg: #0b0f14;
+    --panel: #121822;
+    --text: #e8eef7;
+    --muted: #9fb0c3;
+    --accent: #6dd6ff;
+    --grid: rgba(255,255,255,0.08);
+    --cell: var(--pink); /* use the same muted pink for cells */
+    --pink: #e297b5;     /* unified pink accent */
+
+      /* Default palette */
+  --accent: #e297b5; 
+  --cell: var(--accent);
+}
+
+
+:root.theme-pink     { --accent: #e297b5; --cell: var(--accent); }
+:root.theme-neonblue { --accent: #66d1ff; --cell: var(--accent); }
+:root.theme-lime     { --accent: #99e066; --cell: var(--accent); }
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.3s, color 0.3s;
+
+}
+  
+.Board {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    margin: 24px auto;
+    border-radius: 14px;
+    background:
+      linear-gradient(0deg, transparent 19px, var(--grid) 20px),
+      linear-gradient(90deg, transparent 19px, var(--grid) 20px),
+      #0e1117;
+    background-size: 20px 20px, 20px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.Cell {
+    background: var(--cell);
+    position: absolute;
+    border-radius: 3px;
+    box-shadow: 0 0 6px color-mix(in srgb, var(--cell) 60%, transparent);
+}
+
+.Board:hover .Cell { transform: scale(0.98); }
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin: 18px auto 0;
+    padding: 14px 16px;
+    width: fit-content;
+    background: var(--panel);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.controls label,
+.controls span {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.75rem; 
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 450;
+    text-shadow: 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.palette-group {
+    margin: 0 auto; 
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+}
+
+.controls input[type="number"] {
+    width: 80px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0f1520;
+    color: var(--text);
+    outline: none;
+}
+
+.button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #111926;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 80ms ease, background 120ms ease, border-color 120ms ease;
+}
+.button:hover { transform: translateY(-1px); background: #0f1c2a; }
+.button:active { transform: translateY(0); }
+.button.primary { background: var(--accent); color: #003244; border-color: transparent; }
+.button.primary:hover { filter: brightness(1.05); }
+
+.App {
+    max-width: 1100px;
+    margin: 32px auto 80px;
+    padding: 0 20px;
+}
+
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5rem; /* smaller since it's chunky */
+    font-weight: 400;  /* this font ignores weight, but set it clean */
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text); 
+    text-shadow: 0 0 3px rgba(232, 238, 247, 0.4);
+    letter-spacing: 2px; /* spacing makes it feel more arcade-like */
+}
+  
+
+.label {
+    color: var(--pink);
+    font-weight: 600;
+    text-shadow: 0 0 3px rgba(212, 139, 160, 0.35);
+}
+
+
